@@ -18,36 +18,50 @@ export const beneficiosFullFace = [
 export const procedimentos = [
   {
     nome: "Toxina botulínica",
+    /** Pagina propria: src/data/procedimentos.ts */
+    slug: "toxina-botulinica",
     texto:
       "Utilizada para suavizar linhas de expressão e contribuir para uma aparência mais leve e descansada, preservando a naturalidade das expressões.",
   },
   {
     nome: "Preenchimento labial",
+    /** Pagina propria: src/data/procedimentos.ts */
+    slug: "preenchimento-labial",
     texto:
       "Pode melhorar contorno, definição, proporção e volume dos lábios, respeitando a anatomia e o resultado desejado por cada paciente.",
   },
   {
     nome: "Rinomodelação",
+    /** Pagina propria: src/data/procedimentos.ts */
+    slug: "rinomodelacao",
     texto:
       "Procedimento realizado com preenchedor para promover ajustes estéticos no nariz, quando indicado, contribuindo para o equilíbrio do perfil e da face.",
   },
   {
     nome: "Bioestimuladores de colágeno",
+    /** Pagina propria: src/data/procedimentos.ts */
+    slug: "bioestimuladores-de-colageno",
     texto:
       "Estimulam a produção de colágeno do próprio organismo e podem contribuir gradualmente para firmeza, sustentação e qualidade da pele.",
   },
   {
     nome: "Microagulhamento",
+    /** Pagina propria: src/data/procedimentos.ts */
+    slug: "microagulhamento",
     texto:
       "Tratamento voltado à renovação e à qualidade da pele, podendo auxiliar na aparência da textura, dos poros, de linhas finas e de determinadas marcas.",
   },
   {
     nome: "Skinbooster",
+    /** Pagina propria: src/data/procedimentos.ts */
+    slug: "skinbooster",
     texto:
       "Tratamento voltado principalmente à hidratação, ao viço e à qualidade da pele.",
   },
   {
     nome: "Fios de PDO",
+    /** Pagina propria: src/data/procedimentos.ts */
+    slug: "fios-de-pdo",
     texto:
       "Podem estimular a produção de colágeno e, dependendo da avaliação, auxiliar na sustentação e no contorno facial.",
   },

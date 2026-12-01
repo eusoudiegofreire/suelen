@@ -1,4 +1,4 @@
-import { faq } from "@/data/content";
+import { faq as faqHome } from "@/data/content";
 import { Eyebrow, Section } from "./ui/Primitives";
 import { Reveal } from "./ui/Reveal";
 
@@ -6,7 +6,13 @@ import { Reveal } from "./ui/Reveal";
  * Acordeao em <details>/<summary> nativos: abre e fecha pelo teclado, e
  * anunciado corretamente por leitores de tela e funciona mesmo sem JavaScript.
  */
-export function Faq() {
+export function Faq({
+  itens: faq = faqHome,
+  titulo = "Perguntas que recebemos com frequência",
+}: {
+  itens?: readonly { pergunta: string; resposta: string }[];
+  titulo?: string;
+} = {}) {
   return (
     <Section id="duvidas" tone="ivory" labelledBy="faq-titulo">
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -16,7 +22,7 @@ export function Faq() {
             id="faq-titulo"
             className="mt-6 text-[1.75rem] sm:text-4xl lg:text-[2.5rem]"
           >
-            Perguntas que recebemos com frequência
+            {titulo}
           </h2>
         </Reveal>
 

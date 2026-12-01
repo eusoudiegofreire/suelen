@@ -203,3 +203,22 @@ p {
     scroll-behavior: auto !important;
   }
 }
+
+/* Foto do hero sem moldura: as bordas que encostam no conteudo se dissolvem
+   no fundo, para a imagem parecer parte da pagina e nao colada por cima. */
+.foto-hero {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
+}
+@media (min-width: 1024px) {
+  .foto-hero {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 18%, #000 42%),
+      linear-gradient(to bottom, transparent 0%, #000 16%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 18%, #000 42%),
+      linear-gradient(to bottom, transparent 0%, #000 16%);
+    mask-composite: intersect;
+  }
+}

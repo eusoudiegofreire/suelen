@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { navLinks, siteConfig, whatsappUrl } from "@/config/site";
 import { WhatsappGlyph } from "./ui/Primitives";
 import { Marca } from "./ui/Marca";
 
-export function Header() {
+export function Header({ mensagem }: { mensagem?: string } = {}) {
   const [aberto, setAberto] = useState(false);
   const [rolou, setRolou] = useState(false);
 
@@ -40,13 +41,13 @@ export function Header() {
       {/* Mesmo container do Hero, para o logotipo alinhar com a headline */}
       <div className="mx-auto flex h-20 max-w-[1540px] items-center gap-6 px-6 sm:px-10 lg:h-22 lg:px-12">
         {/* Simbolo oficial + nome escrito em HTML (ver nota em ui/Marca.tsx) */}
-        <a
-          href="#inicio"
+        <Link
+          href="/#inicio"
           className="shrink-0"
           aria-label={`${siteConfig.name} — ir para o início`}
         >
           <Marca />
-        </a>
+        </Link>
 
         {/* Filete dourado entre o logotipo e a navegacao */}
         <span
@@ -59,12 +60,12 @@ export function Header() {
           <ul className="flex items-center justify-center gap-5 xl:gap-9">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
                   className="relative inline-flex min-h-11 items-center whitespace-nowrap text-[0.9rem] text-ink-soft xl:text-[0.97rem] transition-colors hover:text-wine after:absolute after:bottom-2.5 after:left-0 after:h-px after:w-0 after:bg-wine after:transition-all after:duration-300 hover:after:w-full"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -73,7 +74,7 @@ export function Header() {
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
           {/* Botao contornado, como na referencia */}
           <a
-            href={whatsappUrl()}
+            href={whatsappUrl(mensagem)}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden min-h-12 items-center gap-2.5 rounded-full border border-wine/45 px-5 whitespace-nowrap xl:px-6 text-[0.92rem] font-medium text-wine transition-colors duration-300 hover:bg-wine hover:text-white sm:inline-flex"
@@ -124,18 +125,18 @@ export function Header() {
                 key={link.href}
                 className="border-b border-[var(--color-hairline)] last:border-0"
               >
-                <a
+                <Link
                   href={link.href}
                   onClick={() => setAberto(false)}
                   className="flex min-h-14 items-center font-display text-xl text-ink"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
           <a
-            href={whatsappUrl()}
+            href={whatsappUrl(mensagem)}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setAberto(false)}

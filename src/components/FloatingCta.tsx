@@ -14,7 +14,7 @@ import { WhatsappGlyph } from "./ui/Primitives";
  * Quando a ampliacao de imagem esta aberta, o <dialog> nativo sobe para a top
  * layer e fica naturalmente acima deste botao.
  */
-export function FloatingCta() {
+export function FloatingCta({ mensagem }: { mensagem?: string } = {}) {
   const [visivel, setVisivel] = useState(false);
 
   useEffect(() => {
@@ -79,7 +79,7 @@ export function FloatingCta() {
       }`}
     >
       <a
-        href={whatsappUrl()}
+        href={whatsappUrl(mensagem)}
         target="_blank"
         rel="noopener noreferrer"
         tabIndex={visivel ? undefined : -1}

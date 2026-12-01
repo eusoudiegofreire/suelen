@@ -1,14 +1,16 @@
+import Link from "next/link";
 import { navLinks, siteConfig, whatsappUrl } from "@/config/site";
+import { procedimentosPublicados } from "@/data/procedimentos";
 import { Marca } from "./ui/Marca";
 import { WhatsappGlyph } from "./ui/Primitives";
 
-export function Footer() {
+export function Footer({ mensagem }: { mensagem?: string } = {}) {
   const ano = new Date().getFullYear();
 
   return (
     <footer className="border-t border-line bg-ivory px-5 pt-16 pb-28 sm:px-8 md:pb-16">
       <div className="mx-auto w-full max-w-6xl">
-        <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1fr]">
           {/* Identificação */}
           <div>
             <Marca />
@@ -26,12 +28,29 @@ export function Footer() {
             <ul className="mt-4 space-y-1">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     className="inline-flex min-h-9 items-center text-[0.92rem] text-ink-soft transition-colors hover:text-wine"
                   >
                     {link.label}
-                  </a>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Paginas de procedimento */}
+          <nav aria-label="Procedimentos">
+            <h2 className="font-display text-[1.05rem] text-ink">Procedimentos</h2>
+            <ul className="mt-4 space-y-1">
+              {procedimentosPublicados.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/${p.slug}`}
+                    className="inline-flex min-h-9 items-center text-[0.92rem] text-ink-soft transition-colors hover:text-wine"
+                  >
+                    {p.nome}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -48,7 +67,7 @@ export function Footer() {
             </p>
 
             <a
-              href={whatsappUrl()}
+              href={whatsappUrl(mensagem)}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-flex min-h-11 items-center gap-2.5 text-[0.92rem] font-medium text-ink transition-colors hover:text-wine"

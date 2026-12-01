@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { siteConfig, whatsappUrl } from "@/config/site";
 import { fotos } from "@/data/images";
+import { FotoHero } from "./ui/FotoHero";
 
 export function Hero() {
   return (
@@ -18,7 +18,7 @@ export function Hero() {
 
       <div className="relative mx-auto max-w-[1540px] px-6 sm:px-10 lg:px-12">
         {/* 52% conteudo / 48% fotografia */}
-        <div className="grid items-center gap-14 pt-28 pb-20 sm:pt-32 lg:grid-cols-[1.04fr_0.96fr] lg:gap-12 lg:pt-32 lg:pb-14 lg:min-h-[clamp(700px,100svh,880px)] xl:gap-16">
+        <div className="grid items-center gap-14 pt-28 pb-10 sm:pt-32 sm:pb-12 lg:grid-cols-[1.04fr_0.96fr] lg:gap-12 lg:pt-32 lg:pb-14 lg:min-h-[clamp(700px,100svh,880px)] xl:gap-16">
           {/* ----------------------------------------------------------------
               Conteudo
               ---------------------------------------------------------------- */}
@@ -79,50 +79,14 @@ export function Hero() {
             </p>
           </div>
 
-          {/* ----------------------------------------------------------------
-              Fotografia
-              ---------------------------------------------------------------- */}
-          <div className="relative mx-auto w-full min-w-0 max-w-[26rem] sm:max-w-[30rem] lg:mr-0 lg:ml-auto lg:max-w-[700px]">
-            {/* Forma organica em rose, deslocada atras da foto. Nao e moldura:
-                nao tem borda e nao acompanha o contorno da imagem. */}
-            <div
-              aria-hidden="true"
-              className="absolute -top-10 -right-8 -bottom-16 -left-12 rounded-[58%_42%_46%_54%/44%_56%_44%_56%] bg-rose/75 sm:-right-12 sm:-bottom-20 sm:-left-16"
-            />
-
-            {/* Curva dourada fina, so nas bordas — passa por tras da foto e
-                nunca cruza o rosto. */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 100 400"
-              fill="none"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute top-14 -bottom-14 -left-12 hidden w-24 lg:block"
-            >
-              <path
-                d="M92 6C26 104 26 292 90 394"
-                stroke="var(--color-gold)"
-                strokeWidth="1"
-                opacity="0.6"
-              />
-            </svg>
-
-            <div className="relative overflow-hidden rounded-[1.75rem] shadow-[0_42px_90px_-38px_rgba(39,35,33,0.45)] lg:rounded-[2rem]">
-              <Image
-                src={fotos.heroSuelen.src}
-                width={fotos.heroSuelen.width}
-                height={fotos.heroSuelen.height}
-                blurDataURL={fotos.heroSuelen.blurDataURL}
-                placeholder="blur"
-                preload
-                sizes="(min-width: 1024px) 700px, (min-width: 640px) 60vw, 92vw"
-                alt="Retrato da Dra. Suelen Paranho, cirurgiã-dentista."
-                className="aspect-[4/5] h-full w-full object-cover object-[50%_18%] lg:aspect-[7/8]"
-              />
-            </div>
-          </div>
         </div>
       </div>
+
+      <FotoHero
+        foto={fotos.heroSuelen}
+        alt="Retrato da Dra. Suelen Paranho, cirurgiã-dentista."
+        posicao="50% 18%"
+      />
     </section>
   );
 }

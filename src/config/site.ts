@@ -101,9 +101,9 @@ export const isWhatsappConfigured = !/X/.test(siteConfig.WHATSAPP_NUMBER);
 
 /** Itens do menu. O mesmo array alimenta o cabecalho e o rodape. */
 export const navLinks = [
-  { href: "#full-face", label: "Full Face" },
-  { href: "#procedimentos", label: "Procedimentos" },
-  { href: "#sobre", label: "Sobre" },
-  { href: "#resultados", label: "Resultados" },
-  { href: "#duvidas", label: "Dúvidas" },
+  { href: "/#full-face", label: "Full Face" },
+  { href: "/#procedimentos", label: "Procedimentos" },
+  { href: "/#sobre", label: "Sobre" },
+  { href: "/#resultados", label: "Resultados" },
+  { href: "/#duvidas", label: "Dúvidas" },
 ] as const;

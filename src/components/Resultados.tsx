@@ -1,32 +1,52 @@
 "use client";
 
 import Image from "next/image";
-import { AVISO_RESULTADOS, resultados } from "@/data/content";
+import { AVISO_RESULTADOS, resultados as resultadosHome } from "@/data/content";
 import { Eyebrow, Section } from "./ui/Primitives";
-import { Lightbox, useLightbox } from "./ui/Lightbox";
+import { Lightbox, useLightbox, type ItemGaleria } from "./ui/Lightbox";
 import { Reveal } from "./ui/Reveal";
 
-export function Resultados() {
+/**
+ * Galeria de resultados reais. Sem props, mostra a galeria completa da pagina
+ * principal; as paginas de procedimento passam apenas as fotos daquele
+ * procedimento.
+ */
+export function Resultados({
+  itens: resultados = resultadosHome,
+  titulo = "Planejamento individual, resultados únicos",
+  texto = "Conheça alguns resultados reais e autorizados de pacientes atendidos pela Dra. Suelen Paranho.",
+  id = "resultados",
+}: {
+  itens?: readonly ItemGaleria[];
+  titulo?: string;
+  texto?: string;
+  id?: string;
+} = {}) {
   const { indice, abrir, fechar, mover } = useLightbox(resultados.length);
 
   return (
-    <Section id="resultados" tone="ivory" labelledBy="resultados-titulo">
+    <Section id={id} tone="ivory" labelledBy="resultados-titulo">
       <Reveal className="max-w-2xl">
         <Eyebrow>Resultados</Eyebrow>
         <h2
           id="resultados-titulo"
           className="mt-6 text-[1.75rem] sm:text-4xl lg:text-[2.6rem]"
         >
-          Planejamento individual, resultados únicos
+          {titulo}
         </h2>
-        <p className="mt-5 text-ink-soft">
-          Conheça alguns resultados reais e autorizados de pacientes atendidos
-          pela Dra. Suelen Paranho.
-        </p>
+        <p className="mt-5 text-ink-soft">{texto}</p>
       </Reveal>
 
       {/* Todas as imagens ficam visiveis; ampliar e um extra, nao um requisito */}
-      <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+      <ul
+        className={`mt-12 grid gap-3 sm:gap-4 ${
+          resultados.length === 1
+            ? "max-w-md grid-cols-1"
+            : resultados.length === 5
+              ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
+              : "grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+        }`}
+      >
         {resultados.map((item, i) => (
           <Reveal as="li" key={item.foto.src} delay={Math.min(i * 45, 200)}>
             <button

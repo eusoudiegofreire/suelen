@@ -3,7 +3,18 @@ import { Section, WhatsappCta } from "./ui/Primitives";
 import Image from "next/image";
 import { Reveal } from "./ui/Reveal";
 
-export function CtaFinal() {
+export function CtaFinal({
+  titulo = "O primeiro passo é entender o que realmente faz sentido para o seu rosto",
+  texto = "Agende uma avaliação presencial para conversar sobre seus objetivos e receber um planejamento individualizado.",
+  rotulo = "Agendar minha avaliação",
+  mensagem,
+}: {
+  titulo?: string;
+  texto?: string;
+  rotulo?: string;
+  /** Mensagem do WhatsApp; sem ela, usa a mensagem padrao do site. */
+  mensagem?: string;
+} = {}) {
   return (
     <Section id="agendar" tone="ink" labelledBy="cta-final-titulo">
       <Reveal className="mx-auto max-w-3xl text-center">
@@ -20,17 +31,17 @@ export function CtaFinal() {
           id="cta-final-titulo"
           className="mt-8 text-[1.9rem] leading-[1.15] sm:text-4xl lg:text-[2.9rem]"
         >
-          O primeiro passo é entender o que realmente faz sentido para o seu
-          rosto
+          {titulo}
         </h2>
 
         <p className="mx-auto mt-6 max-w-xl text-ivory/78">
-          Agende uma avaliação presencial para conversar sobre seus objetivos e
-          receber um planejamento individualizado.
+          {texto}
         </p>
 
         <div className="mt-9 flex justify-center">
-          <WhatsappCta variant="onDark">Agendar minha avaliação</WhatsappCta>
+          <WhatsappCta variant="onDark" message={mensagem}>
+            {rotulo}
+          </WhatsappCta>
         </div>
 
         {/* Reapresentação das informações oficiais */}

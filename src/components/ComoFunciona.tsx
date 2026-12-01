@@ -4,7 +4,7 @@ import { Reveal } from "./ui/Reveal";
 
 export function ComoFunciona() {
   return (
-    <Section tone="ivory" labelledBy="como-funciona-titulo">
+    <Section id="como-funciona" tone="ivory" labelledBy="como-funciona-titulo">
       <Reveal className="max-w-2xl">
         <Eyebrow>Passo a passo</Eyebrow>
         <h2
