@@ -6,16 +6,31 @@ import { navLinks, siteConfig, whatsappUrl } from "@/config/site";
 import { WhatsappGlyph } from "./ui/Primitives";
 import { Marca } from "./ui/Marca";
 
-export function Header({ mensagem }: { mensagem?: string } = {}) {
+export function Header({
+  mensagem,
+  cenaEscura,
+}: {
+  mensagem?: string;
+  /** id de uma secao escura no topo: enquanto ela estiver sob o cabecalho,
+      ele fica transparente e com texto claro. */
+  cenaEscura?: string;
+} = {}) {
   const [aberto, setAberto] = useState(false);
   const [rolou, setRolou] = useState(false);
+  const claro = Boolean(cenaEscura) && !rolou && !aberto;
 
   useEffect(() => {
-    const onScroll = () => setRolou(window.scrollY > 16);
+    const cena = cenaEscura ? document.getElementById(cenaEscura) : null;
+    const onScroll = () =>
+      setRolou(
+        cena
+          ? cena.getBoundingClientRect().bottom < 90
+          : window.scrollY > 16,
+      );
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [cenaEscura]);
 
   // Trava a rolagem do fundo e permite fechar o menu com Esc.
   useEffect(() => {
@@ -35,7 +50,9 @@ export function Header({ mensagem }: { mensagem?: string } = {}) {
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         rolou
           ? "border-b border-[var(--color-hairline)] bg-ivory/92 backdrop-blur-md"
-          : "border-b border-transparent"
+          : aberto && cenaEscura
+            ? "border-b border-transparent bg-ivory"
+            : "border-b border-transparent"
       }`}
     >
       {/* Mesmo container do Hero, para o logotipo alinhar com a headline */}
@@ -46,7 +63,7 @@ export function Header({ mensagem }: { mensagem?: string } = {}) {
           className="shrink-0"
           aria-label={`${siteConfig.name} — ir para o início`}
         >
-          <Marca />
+          <Marca tone={claro ? "dark" : "light"} />
         </Link>
 
         {/* Filete dourado entre o logotipo e a navegacao */}
@@ -62,7 +79,11 @@ export function Header({ mensagem }: { mensagem?: string } = {}) {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="relative inline-flex min-h-11 items-center whitespace-nowrap text-[0.9rem] text-ink-soft xl:text-[0.97rem] transition-colors hover:text-wine after:absolute after:bottom-2.5 after:left-0 after:h-px after:w-0 after:bg-wine after:transition-all after:duration-300 hover:after:w-full"
+                  className={`relative inline-flex min-h-11 items-center whitespace-nowrap text-[0.9rem] xl:text-[0.97rem] transition-colors after:absolute after:bottom-2.5 after:left-0 after:h-px after:w-0 after:transition-all after:duration-300 hover:after:w-full ${
+                    claro
+                      ? "text-ivory/80 hover:text-white after:bg-white"
+                      : "text-ink-soft hover:text-wine after:bg-wine"
+                  }`}
                 >
                   {link.label}
                 </Link>
@@ -77,7 +98,11 @@ export function Header({ mensagem }: { mensagem?: string } = {}) {
             href={whatsappUrl(mensagem)}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden min-h-12 items-center gap-2.5 rounded-full border border-wine/45 px-5 whitespace-nowrap xl:px-6 text-[0.92rem] font-medium text-wine transition-colors duration-300 hover:bg-wine hover:text-white sm:inline-flex"
+            className={`hidden min-h-12 items-center gap-2.5 rounded-full border px-5 whitespace-nowrap xl:px-6 text-[0.92rem] font-medium transition-colors duration-300 sm:inline-flex ${
+              claro
+                ? "border-white/35 text-white hover:bg-white hover:text-ink"
+                : "border-wine/45 text-wine hover:bg-wine hover:text-white"
+            }`}
           >
             <WhatsappGlyph className="h-4.5 w-4.5" />
             Agendar avaliação
@@ -89,7 +114,7 @@ export function Header({ mensagem }: { mensagem?: string } = {}) {
             aria-expanded={aberto}
             aria-controls="menu-mobile"
             aria-label={aberto ? "Fechar menu" : "Abrir menu"}
-            className="-mr-2 inline-flex h-12 w-12 items-center justify-center text-ink lg:hidden"
+            className={`-mr-2 inline-flex h-12 w-12 items-center justify-center lg:hidden ${claro ? "text-white" : "text-ink"}`}
           >
             <span aria-hidden="true" className="relative block h-4 w-6">
               <span

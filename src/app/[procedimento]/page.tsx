@@ -8,6 +8,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { buscarProcedimento, procedimentosPublicados } from "@/data/procedimentos";
+import { PaginaLabial } from "@/components/labial/PaginaLabial";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingCta } from "@/components/FloatingCta";
@@ -129,6 +130,9 @@ export default async function PaginaProcedimento({
   const p = buscarProcedimento(procedimento);
   if (!p) notFound();
 
+  // Primeira pagina no formato novo (cena guiada pela rolagem).
+  const ehLabial = p.slug === "preenchimento-labial";
+
   return (
     <>
       <a
@@ -138,8 +142,14 @@ export default async function PaginaProcedimento({
         Ir para o conteúdo
       </a>
 
-      <Header mensagem={p.cta.mensagem} />
+      <Header
+        mensagem={p.cta.mensagem}
+        cenaEscura={ehLabial ? "cena" : undefined}
+      />
 
+      {ehLabial ? (
+        <PaginaLabial p={p} />
+      ) : (
       <main id="conteudo">
         <HeroProcedimento p={p} />
         <IdentificacaoProcedimento p={p} />
@@ -167,6 +177,7 @@ export default async function PaginaProcedimento({
           mensagem={p.cta.mensagem}
         />
       </main>
+      )}
 
       <Footer mensagem={p.cta.mensagem} />
       <FloatingCta mensagem={p.cta.mensagem} />
